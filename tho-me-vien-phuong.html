@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Bài thơ "Mẹ" – Viễn Phương</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/reveal.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/theme/white.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,600;0,700;1,400&family=Bitter:ital,wght@0,600;0,800;1,600&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#FAF6EF;
+    --ink:#3E2F23;
+    --clay:#C96F4A;
+    --leaf:#7A9E7E;
+    --turmeric:#E0A458;
+    --line:rgba(62,47,35,.25);
+  }
+  /* ---- texture giấy ---- */
+  .slides, .slides section{
+    background-color:var(--paper);
+    background-image:
+      radial-gradient(rgba(62,47,35,.045) 1px, transparent 1.2px),
+      radial-gradient(rgba(62,47,35,.03) 1px, transparent 1.2px);
+    background-size:22px 22px, 14px 14px;
+    background-position:0 0, 7px 9px;
+    color:var(--ink);
+    font-family:'Be Vietnam Pro',sans-serif;
+  }
+  .slides section{width:1280px;height:720px;box-sizing:border-box;padding:56px 72px;overflow:hidden;}
+  h1,h2,h3{font-family:'Bitter',serif;color:var(--ink);text-transform:none;letter-spacing:0;}
+  .hand{font-family:'Caveat',cursive;}
+  /* ---- khung vẽ tay ---- */
+  .sketch{
+    border:2.5px solid var(--ink);
+    border-radius:255px 15px 225px 15px/15px 225px 15px 255px;
+    background:#fffdf8;
+    box-shadow:3px 4px 0 rgba(62,47,35,.18);
+  }
+  .sketch-clay{border-color:var(--clay);box-shadow:3px 4px 0 rgba(201,111,74,.25);}
+  .sketch-leaf{border-color:var(--leaf);box-shadow:3px 4px 0 rgba(122,158,126,.3);}
+  .sketch-tur{border-color:var(--turmeric);box-shadow:3px 4px 0 rgba(224,164,88,.3);}
+  /* ---- ảnh ---- */
+  .pic{padding:10px;background:#fffdf8;display:inline-block;}
+  .pic img{border-radius:14px 6px 16px 6px;display:block;width:100%;height:100%;object-fit:cover;}
+  .caption{font-size:16px;color:rgba(62,47,35,.7);font-style:italic;margin-top:6px;text-align:center;}
+  /* ---- gạch chân nguệch ngoạc ---- */
+  .u-underline{position:relative;display:inline-block;}
+  .u-underline::after{content:"";position:absolute;left:-2%;right:-4%;bottom:-6px;height:8px;
+    background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='8'><path d='M2 5 Q 20 2, 40 5 T 80 4 T 118 5' fill='none' stroke='%23C96F4A' stroke-width='3' stroke-linecap='round'/></svg>") no-repeat;background-size:100% 100%;}
+  .badge{display:inline-block;padding:4px 16px;border-radius:255px 15px 225px 15px/15px 225px 15px 255px;font-size:18px;font-weight:600;}
+  .b-clay{background:rgba(201,111,74,.16);color:var(--clay);border:2px dashed var(--clay);}
+  .b-leaf{background:rgba(122,158,126,.16);color:#5c7d61;border:2px dashed var(--leaf);}
+  .b-tur{background:rgba(224,164,88,.18);color:#a9743a;border:2px dashed var(--turmeric);}
+  /* ---- vòng tròn diagram ---- */
+  .circle-node{width:170px;height:170px;border-radius:50% 46% 52% 48%/48% 52% 46% 54%;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
+    padding:12px;background:#fffdf8;}
+  .circle-node .ic{font-size:34px;line-height:1.1;}
+  .circle-node .lb{font-size:16px;font-weight:700;margin-top:6px;}
+  .circle-node .ds{font-size:13.5px;color:rgba(62,47,35,.75);margin-top:2px;}
+  /* ---- controls hint ---- */
+  .hint{position:absolute;bottom:14px;left:22px;font-size:14px;color:rgba(62,47,35,.55);z-index:20;}
+  .credit{position:absolute;top:14px;right:22px;font-size:13px;color:rgba(62,47,35,.45);z-index:20;}
+  /* ---- fragment custom: fade-out để nhấn mạnh khi qua lại ---- */
+  .fragment.fade-out-hl.visible{opacity:1;}
+  .fragment.fade-out-hl{opacity:1;transition:all .5s ease;}
+  .fragment.fade-out-hl:not(.visible){opacity:.25;}
+  .hl-red.visible{box-shadow:0 0 0 5px rgba(201,111,74,.35)!important;}
+  .hl-blue.visible{box-shadow:0 0 0 5px rgba(122,158,126,.4)!important;}
+</style>
+</head>
+<body>
+<div class="reveal">
+<div class="slides">
+
+<!-- ═══════ SLIDE 1 · BÌA ═══════ -->
+<section>
+  <div class="credit">Cần kết nối internet (CDN Reveal.js + Google Fonts)</div>
+  <div style="display:flex;gap:48px;align-items:center;height:100%;">
+    <div style="flex:1.15;">
+      <div class="badge b-clay fragment fade-right">📖 Ngữ văn Việt Nam</div>
+      <h1 style="font-size:88px;line-height:1.1;margin-top:22px;">Bài thơ <span style="color:var(--clay);" class="u-underline">“Mẹ”</span></h1>
+      <div class="hand" style="font-size:46px;color:var(--leaf);margin-top:8px;">– Viễn Phương –</div>
+      <p style="font-size:26px;line-height:1.6;margin-top:30px;max-width:520px;">Một bài thơ về tình yêu vô điều kiện, về những kỷ niệm ấm áp, về sự hi sinh âm thầm của người mẹ.</p>
+      <div class="fragment zoom-in" style="margin-top:34px;display:flex;gap:14px;font-size:30px;">
+        <span>🌸</span><span>💧</span><span>⭐</span><span>✍️</span>
+      </div>
+    </div>
+    <div style="flex:1;">
+      <div class="pic sketch sketch-clay" style="width:430px;height:430px;margin:0 auto;">
+        <img src="assets/img1.png" alt="Bìa bài thơ Mẹ">
+      </div>
+      <div class="caption">Ảnh 1 — Bìa bài thơ “Mẹ”</div>
+    </div>
+  </div>
+  <div class="hint">◀ ▶ chuyển slide · ESC tổng quan · F toàn màn hình</div>
+</section>
+
+<!-- ═══════ SLIDE 2 · TÁC GIẢ ═══════ -->
+<section>
+  <h2 style="font-size:54px;">✍️ <span class="u-underline">Tác giả</span> — Viễn Phương</h2>
+  <div style="display:flex;gap:48px;margin-top:34px;align-items:flex-start;">
+    <div style="width:330px;flex-shrink:0;">
+      <div class="pic sketch sketch-leaf" style="width:320px;height:360px;">
+        <img src="assets/img2.png" alt="Chân dung Viễn Phương">
+      </div>
+      <div class="caption">Ảnh 2 — Nhà thơ Viễn Phương (1928–2005)</div>
+    </div>
+    <div style="flex:1;display:grid;gap:20px;">
+      <div class="sketch sketch-leaf fragment fade-up" style="padding:20px 26px;">
+        <b style="color:var(--leaf);font-size:22px;">Quê hương &amp; cuộc đời</b>
+        <p style="font-size:21px;margin-top:6px;line-height:1.5;">Viễn Phương (1928–2005), quê <b>An Giang</b> — nhà thơ gắn bó sâu sắc với nhân dân Nam Bộ trong hai cuộc kháng chiến.</p>
+      </div>
+      <div class="sketch sketch-clay fragment fade-up" style="padding:20px 26px;">
+        <b style="color:var(--clay);font-size:22px;">Phong cách thơ</b>
+        <p style="font-size:21px;margin-top:6px;line-height:1.5;">Thơ giàu cảm xúc, nhẹ nhàng sâu lắng, lấy <b>con người làm trung tâm</b>.</p>
+      </div>
+      <div class="sketch sketch-tur fragment fade-up" style="padding:20px 26px;">
+        <b style="color:#a9743a;font-size:22px;">Chủ đề ưa gọi</b>
+        <p style="font-size:21px;margin-top:6px;line-height:1.5;">Khắc họa nỗi buồn, niềm vui, sự hy sinh im lặng — đặc biệt là <b>hình ảnh người mẹ Việt Nam</b>.</p>
+      </div>
+    </div>
+  </div>
+  <div class="hint">◀ ▶ · ESC · F</div>
+</section>
+
+<!-- ═══════ SLIDE 3 · TÁC PHẨM ═══════ -->
+<section>
+  <h2 style="font-size:54px;">📖 <span class="u-underline">Giới thiệu tác phẩm</span></h2>
+  <div style="display:flex;gap:48px;margin-top:36px;align-items:center;">
+    <div style="flex:1.2;display:grid;gap:22px;">
+      <div class="sketch fragment fade-up" style="padding:24px 28px;">
+        <p style="font-size:23px;line-height:1.6;">Bài thơ <b>“Mẹ”</b> là <b style="color:var(--clay);">kiệt tác giàu cảm xúc tri ân</b>, gợi hình ảnh người mẹ tảo tần, hy sinh âm thầm nuôi dưỡng con.</p>
+      </div>
+      <div class="sketch sketch-tur fragment fade-up" style="padding:24px 28px;">
+        <p style="font-size:23px;line-height:1.6;">Viết bằng cảm xúc <b>hồi tưởng</b> và <b>biết ơn sâu nặng</b> — ✍️</p>
+      </div>
+      <div class="sketch sketch-leaf fragment fade-up" style="padding:24px 28px;">
+        <p style="font-size:23px;line-height:1.6;">Là <b style="color:#5c7d61;">tiếng nói chung của biết bao con em Việt Nam</b> về người mẹ yêu quý. 💧</p>
+      </div>
+    </div>
+    <div style="width:400px;flex-shrink:0;text-align:center;">
+      <div class="pic sketch sketch-clay" style="width:400px;height:340px;">
+        <img src="assets/img3.png" alt="Giới thiệu tác phẩm">
+      </div>
+      <div class="caption">Ảnh 3 — Giới thiệu tác phẩm “Mẹ”</div>
+    </div>
+  </div>
+  <div class="hint">◀ ▶ · ESC · F</div>
+</section>
+
+<!-- ═══════ SLIDE 4 · Ý NGHĨA NHAN ĐỀ ═══════ -->
+<section>
+  <h2 style="font-size:54px;">💡 <span class="u-underline">Ý nghĩa nhan đề</span> — “Mẹ”</h2>
+  <div style="display:flex;gap:48px;margin-top:38px;align-items:center;">
+    <div style="flex:1;display:grid;gap:28px;">
+      <div class="sketch sketch-clay fragment fade-right hl-red" style="padding:28px 32px;">
+        <h3 style="font-size:28px;">💗 Một từ thiêng liêng</h3>
+        <p style="font-size:22px;line-height:1.55;margin-top:8px;">“Mẹ” là từ thiêng liêng trong trái tim mỗi người — một từ đơn giản chứa đựng <b>cả vũ trụ yêu thương</b>.</p>
+      </div>
+      <div class="sketch sketch-leaf fragment fade-right hl-blue" style="padding:28px 32px;">
+        <h3 style="font-size:28px;">🌅 Nhan đề bao trùm toàn bài</h3>
+        <p style="font-size:22px;line-height:1.55;margin-top:8px;">Sự giản dị của nhan đề nói được <b>tình cảm vô biên</b>, mở ra khoảng trời ký ức riêng của mỗi độc giả.</p>
+      </div>
+    </div>
+    <div style="width:400px;flex-shrink:0;text-align:center;">
+      <div class="pic sketch sketch-tur" style="width:400px;height:340px;">
+        <img src="assets/img4.png" alt="Ý nghĩa nhan đề">
+      </div>
+      <div class="caption">Ảnh 4 — Ý nghĩa nhan đề “Mẹ”</div>
+    </div>
+  </div>
+  <div class="hint">◀ ▶ · ESC · F</div>
+</section>
+
+<!-- ═══════ SLIDE 5 · KHỔ 1 ═══════ -->
+<section>
+  <div class="badge b-leaf fragment fade-down" style="font-size:20px;">Khổ thứ nhất</div>
+  <h2 style="font-size:50px;margin-top:14px;">🌸 Hồi ức tuổi thơ — <span style="color:var(--leaf);">Lời ru của mẹ</span></h2>
+  <div style="display:flex;gap:48px;margin-top:30px;align-items:center;">
+    <div style="width:400px;flex-shrink:0;text-align:center;">
+      <div class="pic sketch sketch-leaf" style="width:400px;height:330px;">
+        <img src="assets/img5.png" alt="Khổ 1">
+      </div>
+      <div class="caption">Ảnh 5 — Khổ thứ nhất: hoa sen &amp; lời ru</div>
+    </div>
+    <div style="flex:1;display:grid;gap:20px;">
+      <div class="sketch fragment fade-up" style="padding:18px 26px;background:rgba(122,158,126,.1);">
+        <p class="hand" style="font-size:36px;color:var(--ink);">“Con nhớ ngày xưa mẹ hát…”</p>
+      </div>
+      <div class="sketch sketch-leaf fragment fade-up" style="padding:20px 26px;">
+        <p style="font-size:22px;line-height:1.55;">Giọng thơ <b>nhẹ nhàng, da diết, hoài niệm</b> — lời ru của mẹ vang lên từ những ngày thơ ấu.</p>
+      </div>
+      <div class="sketch sketch-clay fragment fade-up" style="padding:20px 26px;">
+        <p style="font-size:22px;line-height:1.55;">Hình ảnh <b style="color:var(--clay);">hoa sen</b> 🌸 — biểu tượng <b>tinh khiết</b> và <b>phẩm hạnh</b> của người mẹ.</p>
+      </div>
+    </div>
+  </div>
+  <div class="hint">◀ ▶ · ESC · F</div>
+</section>
+
+<!-- ═══════ SLIDE 6 · KHỔ 2 ═══════ -->
+<section>
+  <div class="badge b-clay fragment fade-down" style="font-size:20px;">Khổ thứ hai</div>
+  <h2 style="font-size:50px;margin-top:14px;">💧 Nỗi lao tâm lụng — <span style="color:var(--clay);">Mẹ hy sinh im lặng</span></h2>
+  <div style="display:flex;gap:48px;margin-top:30px;align-items:center;">
+    <div style="flex:1;display:grid;gap:20px;">
+      <div class="sketch sketch-clay fragment fade-up" style="padding:20px 26px;">
+        <p style="font-size:22px;line-height:1.55;">Mẹ <b>lao động vất vả, hy sinh hàng ngày</b>; nỗi nhọc nhằn thấm vào từng ngày, từng năm tháng.</p>
+      </div>
+      <div class="sketch fragment fade-up" style="padding:18px 26px;background:rgba(201,111,74,.1);">
+        <p class="hand" style="font-size:36px;color:var(--clay);">“Giọt máu hòa theo dòng lệ”</p>
+      </div>
+      <div class="sketch sketch-tur fragment fade-up hl-blue" style="padding:22px 26px;">
+        <p style="font-size:22.5px;line-height:1.55;font-weight:600;">❝ Mẹ không luyến tiếc, không oán hận — chỉ im lặng yêu thương, chịu đựng, và hy sinh. ❞</p>
+      </div>
+    </div>
+    <div style="width:400px;flex-shrink:0;text-align:center;">
+      <div class="pic sketch sketch-clay" style="width:400px;height:330px;">
+        <img src="assets/img6.png" alt="Khổ 2">
+      </div>
+      <div class="caption">Ảnh 6 — Khổ thứ hai: giọt máu, dòng lệ</div>
+    </div>
+  </div>
+  <div class="hint">◀ ▶ · ESC · F</div>
+</section>
+
+<!-- ═══════ SLIDE 7 · KHỔ 3 ═══════ -->
+<section>
+  <div class="badge b-tur fragment fade-down" style="font-size:20px;">Khổ thứ ba</div>
+  <h2 style="font-size:50px;margin-top:14px;">🍂 Sự chia lìa — <span style="color:#a9743a;">Bóng mát theo con cả đời</span></h2>
+  <div style="display:flex;gap:48px;margin-top:30px;align-items:center;">
+    <div style="width:400px;flex-shrink:0;text-align:center;">
+      <div class="pic sketch sketch-tur" style="width:400px;height:330px;">
+        <img src="assets/img7.png" alt="Khổ 3">
+      </div>
+      <div class="caption">Ảnh 7 — Khổ thứ ba: sự chia lìa</div>
+    </div>
+    <div style="flex:1;display:grid;gap:20px;">
+      <div class="sketch fragment fade-up" style="padding:20px 26px;">
+        <p style="font-size:22px;line-height:1.55;">Con trưởng thành <b>rời xa</b>, cuộc đời mẹ <b>phai dần</b> theo năm tháng…</p>
+      </div>
+      <div class="sketch sketch-leaf fragment fade-up" style="padding:20px 26px;">
+        <p style="font-size:22px;line-height:1.55;">Nhưng tình mẹ như <b style="color:#5c7d61;">bóng mát trong nắng hè</b> ☀️ — theo con <b>cả cuộc đời</b>.</p>
+      </div>
+      <div class="sketch sketch-clay fragment fade-up hl-red" style="padding:20px 26px;">
+        <p style="font-size:22px;line-height:1.55;">Nỗi đau <b>im lặng</b> khi chứng kiến con bước vào cuộc sống riêng — vì <b>hạnh phúc của con là điều quan trọng nhất</b>. 💗</p>
+      </div>
+    </div>
+  </div>
+  <div class="hint">◀ ▶ · ESC · F</div>
+</section>
+
+<!-- ═══════ SLIDE 8 · KHỔ 4 ═══════ -->
+<section>
+  <div class="badge b-leaf fragment fade-down" style="font-size:20px;">Khổ thứ tư</div>
+  <h2 style="font-size:50px;margin-top:14px;">⭐ Mẹ hóa thành sao — <span style="color:var(--turmeric);">Sự tái sinh sáng ngời</span></h2>
+  <div style="display:flex;gap:48px;margin-top:30px;align-items:center;">
+    <div style="flex:1;display:grid;gap:20px;">
+      <div class="sketch fragment fade-up" style="padding:20px 26px;">
+        <p style="font-size:22px;line-height:1.55;">Chuyển từ nỗi đau <b>cái chết</b> sang sự <b style="color:#5c7d61;">tái sinh sáng ngời</b> — từ bi kịch sang vĩnh cửu.</p>
+      </div>
+      <div class="sketch fragment fade-up" style="padding:18px 26px;background:rgba(224,164,88,.14);">
+        <p class="hand" style="font-size:36px;color:#a9743a;">“Sen tàn rồi sen lại nở”</p>
+      </div>
+      <div class="sketch sketch-tur fragment fade-up hl-red" style="padding:20px 26px;">
+        <p style="font-size:22px;line-height:1.55;">Mẹ <b>không mất đi</b> mà hóa thành <b style="color:var(--clay);">ngôi sao sáng mãi trong tim con</b> — biểu tượng <b>vĩnh cửu</b>, tình yêu <b>bất diệt</b>.</p>
+      </div>
+    </div>
+    <div style="width:400px;flex-shrink:0;text-align:center;">
+      <div class="pic sketch sketch-tur" style="width:400px;height:330px;">
+        <img src="assets/img8.png" alt="Khổ 4 - ngôi sao">
+      </div>
+      <div class="caption">Ảnh 8 — Khổ thứ tư: mẹ hóa thành ngôi sao</div>
+    </div>
+  </div>
+  <div class="hint">◀ ▶ · ESC · F</div>
+</section>
+
+<!-- ═══════ SLIDE 9 · CHỦ ĐỀ & NGHỆ THUẬT ═══════ -->
+<section>
+  <h2 style="font-size:50px;">🎨 <span class="u-underline">Chủ đề &amp; giá trị nghệ thuật</span></h2>
+  <div style="display:flex;gap:44px;margin-top:26px;">
+    <div style="flex:1;display:grid;gap:16px;">
+      <div class="sketch sketch-leaf fragment fade-right" style="padding:16px 24px;">
+        <b style="font-size:21px;color:#5c7d61;">❤️ Chủ đề</b>
+        <p style="font-size:19.5px;line-height:1.45;margin-top:4px;">Tình mẫu tử <b>thiêng liêng bất biến</b>, vượt qua cả cái chết.</p>
+      </div>
+      <div class="sketch sketch-clay fragment fade-right" style="padding:16px 24px;">
+        <b style="font-size:21px;color:var(--clay);">🖼️ Hình ảnh ẩn dụ</b>
+        <p style="font-size:19.5px;line-height:1.45;margin-top:4px;">Hoa sen (tinh khiết) · lệ và máu (lao tâm lụng) · ngôi sao (yêu thương vĩnh cửu).</p>
+      </div>
+      <div class="sketch sketch-tur fragment fade-right" style="padding:16px 24px;">
+        <b style="font-size:21px;color:#a9743a;">🎵 Giọng thơ</b>
+        <p style="font-size:19.5px;line-height:1.45;margin-top:4px;">Trữ tình nhẹ nhàng <b>như lời ru</b>.</p>
+      </div>
+      <div class="sketch fragment fade-right" style="padding:16px 24px;">
+        <b style="font-size:21px;">✍️ Kỹ thuật</b>
+        <p style="font-size:19.5px;line-height:1.45;margin-top:4px;">Hồi tưởng · so sánh · biểu tượng.</p>
+      </div>
+    </div>
+    <div style="flex:1.15;">
+      <div class="sketch sketch-leaf" style="padding:22px 26px;height:100%;">
+        <div class="hand" style="font-size:32px;text-align:center;color:#5c7d61;margin-bottom:8px;">Sơ đồ 3 biểu tượng</div>
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <div class="circle-node sketch sketch-clay">
+            <span class="ic">🌸</span><span class="lb" style="color:var(--clay);">HOA SEN</span><span class="ds">sự tinh khiết<br>phẩm hạnh mẹ</span>
+          </div>
+          <div class="circle-node sketch sketch-tur">
+            <span class="ic">💧</span><span class="lb" style="color:#a9743a;">LỆ &amp; MÁU</span><span class="ds">nỗi lao tâm lụng<br>hy sinh thầm lặng</span>
+          </div>
+          <div class="circle-node sketch sketch-leaf">
+            <span class="ic">⭐</span><span class="lb" style="color:#5c7d61;">NGÔI SAO</span><span class="ds">tình yêu vĩnh cửu<br>tái sinh bất diệt</span>
+          </div>
+        </div>
+        <div class="fragment fade-up" data-fragment-index="4" style="text-align:center;margin-top:20px;">
+          <span class="hand" style="font-size:26px;color:var(--clay);">sen → lệ &amp; máu → ngôi sao : hành trình tình mẹ từ trần thế đến vĩnh hằng 🌸→💧→⭐</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="hint">◀ ▶ · ESC · F</div>
+</section>
+
+<!-- ═══════ SLIDE 10 · LIÊN HỆ & KẾT LUẬN ═══════ -->
+<section>
+  <h2 style="font-size:50px;">🤝 <span class="u-underline">Liên hệ</span> &amp; <span style="color:var(--clay);">kết luận</span></h2>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:28px;">
+    <div class="sketch sketch-leaf" style="padding:22px 26px;">
+      <h3 style="font-size:24px;color:#5c7d61;">🪶 “Con cò” — Chế Lan Viên</h3>
+      <p style="font-size:21px;line-height:1.5;margin-top:8px;">Mẹ là <b>cánh cò ru con</b> trên bầu trời tương lai.</p>
+    </div>
+    <div class="sketch sketch-tur" style="padding:22px 26px;">
+      <h3 style="font-size:24px;color:#a9743a;">⛰️ “Nói với con” — Y Phương</h3>
+      <p style="font-size:21px;line-height:1.5;margin-top:8px;">Mẹ <b>nâng bước tinh thần</b> con qua lời dạy dỗ yêu thương.</p>
+    </div>
+  </div>
+  <div class="sketch fragment fade-up" style="padding:20px 28px;margin-top:22px;background:rgba(122,158,126,.1);">
+    <p style="font-size:22px;line-height:1.5;">💡 <b>Ý nghĩa chung:</b> tình mẫu tử là <b style="color:#5c7d61;">nền tảng của mọi giá trị nhân văn</b>.</p>
+  </div>
+  <div class="sketch sketch-clay fragment zoom-in" style="padding:26px 32px;margin-top:22px;">
+    <p class="hand" style="font-size:40px;color:var(--clay);text-align:center;">Bài thơ là khúc tri ân — hãy trân quý, yêu thương và đền đáp mẹ khi còn có thể 🌸</p>
+  </div>
+  <div class="hint">◀ ▶ · ESC · F · Hết bài — cảm ơn thầy cô và các bạn!</div>
+</section>
+
+</div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/reveal.min.js"></script>
+<script>
+Reveal.initialize({
+  width:1280, height:720, margin:0.04, minScale:0.2, maxScale:2.0,
+  hash:true, controls:true, progress:true, keyboard:true,
+  overview:true, fragments:true, center:true,
+  transition:'convex', transitionSpeed:'slow',
+  embedded:false, fullscreen:true
+});
+</script>
+</body>
+</html>
